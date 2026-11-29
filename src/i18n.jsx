@@ -22,7 +22,7 @@ const EN = {
   hero: {
     name: 'Alicia Septiani Putri Melati',
     role: 'Chemical Engineering Graduate',
-    desc: 'Chemical Engineering graduate with strong interest in waste treatment and renewable energy — experienced in production of Aloe vera-based soap, lab work, process simulation, and campus organizations.',
+    desc: 'Chemical Engineering graduate with strong interest in waste treatment and renewable energy — experienced in production of Aloe vera-based soap, bioplastic production, lab work, process simulation, and campus organizations.',
     cta: 'Contact Me',
     metaGpa: 'GPA 3.52 / 4.00',
     metaLocation: 'Malang, East Java, Indonesia',
@@ -222,7 +222,7 @@ const ID = {
   hero: {
     name: 'Alicia Septiani Putri Melati',
     role: 'Lulusan Teknik Kimia',
-    desc: 'Lulusan Teknik Kimia dengan minat kuat pada pengolahan limbah dan energi terbarukan — berpengalaman dalam produksi sabun berbahan lidah buaya, pekerjaan laboratorium, simulasi proses, dan organisasi kampus.',
+    desc: 'Lulusan Teknik Kimia dengan minat kuat pada pengolahan limbah dan energi terbarukan — berpengalaman dalam produksi sabun berbahan lidah buaya, pembuatan bioplastik, pekerjaan laboratorium, simulasi proses, dan organisasi kampus.',
     cta: 'Hubungi Saya',
     metaGpa: 'IPK 3.52 / 4.00',
     metaLocation: 'Malang, Jawa Timur, Indonesia',
