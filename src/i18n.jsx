@@ -15,6 +15,7 @@ const EN = {
     about: 'About',
     skills: 'Skills',
     projects: 'Projects',
+    certifications: 'Certifications',
     contact: 'Contact',
     langLabel: 'Switch language',
   },
@@ -191,6 +192,30 @@ const EN = {
     ],
   },
 
+  certifications: {
+    kicker: 'Credentials',
+    title: 'Licenses & certifications',
+    lede: 'Professional competency and language certifications.',
+    items: [
+      {
+        name: 'Sertifikasi Kompetensi Analisis Mikrobiologi',
+        issuer: 'Badan Nasional Sertifikasi Profesi (BNSP)',
+        logo: './bnsp-logo.png',
+        logoAlt: 'BNSP logo',
+        issued: 'Issued Nov 2026',
+        expires: 'Expires Nov 2029',
+      },
+      {
+        name: 'TOEIC',
+        issuer: 'International Test Center',
+        logo: './itc-logo.png',
+        logoAlt: 'International Test Center logo',
+        issued: 'Issued Jun 2026',
+        expires: 'Expires Jun 2028',
+      },
+    ],
+  },
+
   contact: {
     kicker: 'Contact',
     title: "Let's work together.",
@@ -215,6 +240,7 @@ const ID = {
     about: 'Tentang',
     skills: 'Keahlian',
     projects: 'Proyek',
+    certifications: 'Sertifikasi',
     contact: 'Kontak',
     langLabel: 'Ganti bahasa',
   },
@@ -387,6 +413,30 @@ const ID = {
         tag: 'Bioproses',
         title: 'Kultur Mikroorganisme Lokal',
         desc: 'Mengultur mikroorganisme lokal (MOL) dari sumber alami untuk program pembelajaran berbasis proyek tentang bioproses terapan.',
+      },
+    ],
+  },
+
+  certifications: {
+    kicker: 'Kredensial',
+    title: 'Lisensi & sertifikasi',
+    lede: 'Sertifikasi kompetensi profesional dan kemampuan bahasa.',
+    items: [
+      {
+        name: 'Sertifikasi Kompetensi Analisis Mikrobiologi',
+        issuer: 'Badan Nasional Sertifikasi Profesi (BNSP)',
+        logo: './bnsp-logo.png',
+        logoAlt: 'Logo BNSP',
+        issued: 'Terbit Nov 2026',
+        expires: 'Berlaku hingga Nov 2029',
+      },
+      {
+        name: 'TOEIC',
+        issuer: 'International Test Center',
+        logo: './itc-logo.png',
+        logoAlt: 'Logo International Test Center',
+        issued: 'Terbit Jun 2026',
+        expires: 'Berlaku hingga Jun 2028',
       },
     ],
   },

@@ -80,6 +80,7 @@ export default function App() {
             <li><a className="nav-link" href="#about">{content.nav.about}</a></li>
             <li><a className="nav-link" href="#skills">{content.nav.skills}</a></li>
             <li><a className="nav-link" href="#projects">{content.nav.projects}</a></li>
+            <li><a className="nav-link" href="#certifications">{content.nav.certifications}</a></li>
             <li><a className="nav-link" href="#contact">{content.nav.contact}</a></li>
           </ul>
           <button
@@ -239,6 +240,32 @@ export default function App() {
                 </div>
                 <div className="project-title">{p.title}</div>
                 <div className="project-desc">{p.desc}</div>
+              </Reveal>
+            ))}
+          </div>
+        </Reveal>
+
+        {/* ============ CERTIFICATIONS ============ */}
+        <Reveal as="section" className="section" id="certifications">
+          <div className="section-head">
+            <div className="section-kicker">{content.certifications.kicker}</div>
+            <h2 className="section-title">{content.certifications.title}</h2>
+            <p className="section-lede">{content.certifications.lede}</p>
+          </div>
+          <div className="cert-grid">
+            {content.certifications.items.map((c, i) => (
+              <Reveal className="cert-card" key={c.name} delay={i * 100} variant="scale">
+                <div className="cert-logo">
+                  <img src={c.logo} alt={c.logoAlt} loading="lazy" />
+                </div>
+                <div className="cert-body">
+                  <div className="cert-name">{c.name}</div>
+                  <div className="cert-issuer">{c.issuer}</div>
+                  <div className="cert-dates">
+                    <span className="badge">{c.issued}</span>
+                    <span className="badge">{c.expires}</span>
+                  </div>
+                </div>
               </Reveal>
             ))}
           </div>
