@@ -1,4 +1,4 @@
-import { useEffect, useRef } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import Reveal from './components/Reveal.jsx'
 import { useLanguage } from './i18n.jsx'
 
@@ -65,8 +65,59 @@ function ScrollProgress() {
   return <div ref={ref} className="scroll-progress" aria-hidden="true" />
 }
 
+const NAV_SECTIONS = ['home', 'about', 'skills', 'projects', 'certifications', 'contact']
+const SECTION_NAV_ITEMS = [
+  ['home', 'home'],
+  ['about', 'about'],
+  ['education', 'about'],
+  ['skills', 'skills'],
+  ['projects', 'projects'],
+  ['certifications', 'certifications'],
+  ['contact', 'contact'],
+]
+
+function useActiveSection() {
+  const [active, setActive] = useState('home')
+
+  useEffect(() => {
+    let raf = 0
+    const update = () => {
+      raf = 0
+      const doc = document.documentElement
+      const atBottom = window.scrollY + window.innerHeight >= doc.scrollHeight - 4
+      if (atBottom) {
+        setActive('contact')
+        return
+      }
+      const offset = (document.querySelector('.nav')?.getBoundingClientRect().height ?? 0) + 16
+      let current = 'home'
+      for (const [id, navItem] of SECTION_NAV_ITEMS) {
+        const el = document.getElementById(id)
+        if (el && el.getBoundingClientRect().top <= offset) current = navItem
+      }
+      setActive(current)
+    }
+    const onScroll = () => {
+      if (!raf) raf = requestAnimationFrame(update)
+    }
+    update()
+    window.addEventListener('scroll', onScroll, { passive: true })
+    window.addEventListener('resize', onScroll)
+    window.addEventListener('hashchange', onScroll)
+    return () => {
+      window.removeEventListener('scroll', onScroll)
+      window.removeEventListener('resize', onScroll)
+      window.removeEventListener('hashchange', onScroll)
+      if (raf) cancelAnimationFrame(raf)
+    }
+  }, [])
+
+  return active
+}
+
 export default function App() {
   const { lang, content, setLanguage } = useLanguage()
+  const activeSection = useActiveSection()
   const toggleLang = () => setLanguage(lang === 'en' ? 'id' : 'en')
 
   return (
@@ -76,12 +127,17 @@ export default function App() {
         <div className="nav-inner">
           <a className="nav-brand" href="#home">{content.nav.brand}</a>
           <ul className="nav-links">
-            <li><a className="nav-link active" href="#home">{content.nav.home}</a></li>
-            <li><a className="nav-link" href="#about">{content.nav.about}</a></li>
-            <li><a className="nav-link" href="#skills">{content.nav.skills}</a></li>
-            <li><a className="nav-link" href="#projects">{content.nav.projects}</a></li>
-            <li><a className="nav-link" href="#certifications">{content.nav.certifications}</a></li>
-            <li><a className="nav-link" href="#contact">{content.nav.contact}</a></li>
+            {NAV_SECTIONS.map((id) => (
+              <li key={id}>
+                <a
+                  className={`nav-link${activeSection === id ? ' active' : ''}`}
+                  href={`#${id}`}
+                  aria-current={activeSection === id ? 'page' : undefined}
+                >
+                  {content.nav[id]}
+                </a>
+              </li>
+            ))}
           </ul>
           <button
             type="button"
