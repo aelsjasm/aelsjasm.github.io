@@ -36,6 +36,134 @@ function SendIcon() {
   )
 }
 
+function ProjectGallery({ images, imageAlt, previousLabel, nextLabel, viewPhotoLabel, closeLabel }) {
+  const [activeIndex, setActiveIndex] = useState(0)
+  const [lightboxOpen, setLightboxOpen] = useState(false)
+  const dialogRef = useRef(null)
+  const image = images[activeIndex]
+  const currentImageAlt = `${imageAlt} ${activeIndex + 1}`
+
+  useEffect(() => {
+    const dialog = dialogRef.current
+    if (!dialog) return
+    if (lightboxOpen && !dialog.open) {
+      dialog.showModal()
+      dialog.querySelector('button')?.focus()
+    } else if (!lightboxOpen && dialog.open) {
+      dialog.close()
+    }
+  }, [lightboxOpen])
+
+  useEffect(() => {
+    if (!lightboxOpen || images.length < 2) return
+
+    const handleKeyDown = (event) => {
+      if (event.key === 'ArrowLeft') {
+        event.preventDefault()
+        setActiveIndex((index) => (index - 1 + images.length) % images.length)
+      } else if (event.key === 'ArrowRight') {
+        event.preventDefault()
+        setActiveIndex((index) => (index + 1) % images.length)
+      }
+    }
+
+    window.addEventListener('keydown', handleKeyDown)
+    return () => window.removeEventListener('keydown', handleKeyDown)
+  }, [images.length, lightboxOpen])
+
+  return (
+    <div className="project-gallery">
+      <button
+        type="button"
+        className="project-gallery-open"
+        aria-label={`${viewPhotoLabel}: ${currentImageAlt}`}
+        onClick={() => setLightboxOpen(true)}
+      >
+        <img src={image} alt={currentImageAlt} loading="lazy" />
+      </button>
+      {images.length > 1 && (
+        <div className="project-gallery-controls">
+          <button
+            type="button"
+            className="project-gallery-button"
+            aria-label={previousLabel}
+            onClick={() => setActiveIndex((activeIndex - 1 + images.length) % images.length)}
+          >
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="m15 18-6-6 6-6" />
+            </svg>
+          </button>
+          <span className="project-gallery-count" aria-live="polite">
+            {activeIndex + 1} / {images.length}
+          </span>
+          <button
+            type="button"
+            className="project-gallery-button"
+            aria-label={nextLabel}
+            onClick={() => setActiveIndex((activeIndex + 1) % images.length)}
+          >
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="m9 18 6-6-6-6" />
+            </svg>
+          </button>
+        </div>
+      )}
+      <dialog
+        ref={dialogRef}
+        className="project-lightbox"
+        aria-label={currentImageAlt}
+        onClose={() => setLightboxOpen(false)}
+        onClick={(event) => {
+          if (event.target === event.currentTarget) event.currentTarget.close()
+        }}
+      >
+        <div className="project-lightbox-content">
+          <button
+            type="button"
+            className="project-lightbox-close"
+            aria-label={closeLabel}
+            onClick={() => dialogRef.current?.close()}
+          >
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="m18 6-12 12M6 6l12 12" />
+            </svg>
+          </button>
+          {images.length > 1 && (
+            <button
+              type="button"
+              className="project-lightbox-nav project-lightbox-previous"
+              aria-label={previousLabel}
+              onClick={() => setActiveIndex((activeIndex - 1 + images.length) % images.length)}
+            >
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="m15 18-6-6 6-6" />
+              </svg>
+            </button>
+          )}
+          <img src={image} alt={currentImageAlt} />
+          {images.length > 1 && (
+            <>
+              <button
+                type="button"
+                className="project-lightbox-nav project-lightbox-next"
+                aria-label={nextLabel}
+                onClick={() => setActiveIndex((activeIndex + 1) % images.length)}
+              >
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="m9 18 6-6-6-6" />
+                </svg>
+              </button>
+              <span className="project-lightbox-count" aria-live="polite">
+                {activeIndex + 1} / {images.length}
+              </span>
+            </>
+          )}
+        </div>
+      </dialog>
+    </div>
+  )
+}
+
 function ScrollProgress() {
   const ref = useRef(null)
 
@@ -290,8 +418,16 @@ export default function App() {
           <div className="projects-grid">
             {content.projects.items.map((p, i) => (
               <Reveal className="card" key={p.title} delay={(i % 2) * 100} variant={i % 2 === 0 ? 'left' : 'right'}>
+                <ProjectGallery
+                  images={p.images}
+                  imageAlt={p.imageAlt}
+                  previousLabel={content.projects.previousPhoto}
+                  nextLabel={content.projects.nextPhoto}
+                  viewPhotoLabel={content.projects.viewPhoto}
+                  closeLabel={content.projects.closePhoto}
+                />
                 <div className="project-meta">
-                  <span className="badge">{p.year}</span>
+                  <span className="badge">{p.date}</span>
                   <span className="badge">{p.tag}</span>
                 </div>
                 <div className="project-title">{p.title}</div>
