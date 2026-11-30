@@ -164,6 +164,101 @@ function ProjectGallery({ images, imageAlt, previousLabel, nextLabel, viewPhotoL
   )
 }
 
+function CredentialViewer({ images, imageAlt, viewLabel, previousLabel, nextLabel, closeLabel }) {
+  const [activeIndex, setActiveIndex] = useState(0)
+  const [lightboxOpen, setLightboxOpen] = useState(false)
+  const dialogRef = useRef(null)
+  const currentImageAlt = `${imageAlt} ${activeIndex + 1}`
+
+  useEffect(() => {
+    const dialog = dialogRef.current
+    if (!dialog) return
+    if (lightboxOpen && !dialog.open) {
+      dialog.showModal()
+      dialog.querySelector('button')?.focus()
+    } else if (!lightboxOpen && dialog.open) {
+      dialog.close()
+    }
+  }, [lightboxOpen])
+
+  useEffect(() => {
+    if (!lightboxOpen || images.length < 2) return
+
+    const handleKeyDown = (event) => {
+      if (event.key === 'ArrowLeft') {
+        event.preventDefault()
+        setActiveIndex((index) => (index - 1 + images.length) % images.length)
+      } else if (event.key === 'ArrowRight') {
+        event.preventDefault()
+        setActiveIndex((index) => (index + 1) % images.length)
+      }
+    }
+
+    window.addEventListener('keydown', handleKeyDown)
+    return () => window.removeEventListener('keydown', handleKeyDown)
+  }, [images.length, lightboxOpen])
+
+  return (
+    <>
+      <button type="button" className="btn btn-ghost cert-credential-button" onClick={() => setLightboxOpen(true)}>
+        {viewLabel}
+      </button>
+      <dialog
+        ref={dialogRef}
+        className="project-lightbox"
+        aria-label={imageAlt}
+        onClose={() => setLightboxOpen(false)}
+        onClick={(event) => {
+          if (event.target === event.currentTarget) event.currentTarget.close()
+        }}
+      >
+        <div className="project-lightbox-content">
+          <button
+            type="button"
+            className="project-lightbox-close"
+            aria-label={closeLabel}
+            onClick={() => dialogRef.current?.close()}
+          >
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="m18 6-12 12M6 6l12 12" />
+            </svg>
+          </button>
+          {images.length > 1 && (
+            <button
+              type="button"
+              className="project-lightbox-nav project-lightbox-previous"
+              aria-label={previousLabel}
+              onClick={() => setActiveIndex((index) => (index - 1 + images.length) % images.length)}
+            >
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="m15 18-6-6 6-6" />
+              </svg>
+            </button>
+          )}
+          <img src={images[activeIndex]} alt={currentImageAlt} />
+          {images.length > 1 && (
+            <>
+              <button
+                type="button"
+                className="project-lightbox-nav project-lightbox-next"
+                aria-label={nextLabel}
+                onClick={() => setActiveIndex((index) => (index + 1) % images.length)}
+              >
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="m9 18 6-6-6-6" />
+                </svg>
+              </button>
+              <span className="project-lightbox-count" aria-live="polite">
+                {activeIndex + 1} / {images.length}
+              </span>
+            </>
+          )}
+        </div>
+      </dialog>
+    </>
+  )
+}
+
 function ScrollProgress() {
   const ref = useRef(null)
 
@@ -457,6 +552,14 @@ export default function App() {
                     <span className="badge">{c.issued}</span>
                     <span className="badge">{c.expires}</span>
                   </div>
+                  <CredentialViewer
+                    images={c.credentialImages}
+                    imageAlt={c.credentialAlt}
+                    viewLabel={content.certifications.viewCredential}
+                    previousLabel={content.certifications.previousCredential}
+                    nextLabel={content.certifications.nextCredential}
+                    closeLabel={content.certifications.closeCredential}
+                  />
                 </div>
               </Reveal>
             ))}
