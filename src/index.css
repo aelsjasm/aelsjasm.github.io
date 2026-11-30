@@ -653,6 +653,7 @@ button { font-family: inherit; }
 .cert-name { font-size: 18px; font-weight: 600; margin-bottom: 4px; }
 .cert-issuer { font-size: 14px; color: var(--text-muted); margin-bottom: 12px; }
 .cert-dates { display: flex; flex-wrap: wrap; gap: 8px; }
+.cert-credential-button { margin-top: 16px; }
 @media (max-width: 860px) { .cert-grid { grid-template-columns: 1fr; } }
 @media (max-width: 480px) {
   .cert-card { flex-direction: column; align-items: flex-start; }
