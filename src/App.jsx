@@ -1,4 +1,4 @@
-import { useEffect, useRef } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import Reveal from './components/Reveal.jsx'
 import { useLanguage } from './i18n.jsx'
 
@@ -36,6 +36,134 @@ function SendIcon() {
   )
 }
 
+function ProjectGallery({ images, imageAlt, previousLabel, nextLabel, viewPhotoLabel, closeLabel }) {
+  const [activeIndex, setActiveIndex] = useState(0)
+  const [lightboxOpen, setLightboxOpen] = useState(false)
+  const dialogRef = useRef(null)
+  const image = images[activeIndex]
+  const currentImageAlt = `${imageAlt} ${activeIndex + 1}`
+
+  useEffect(() => {
+    const dialog = dialogRef.current
+    if (!dialog) return
+    if (lightboxOpen && !dialog.open) {
+      dialog.showModal()
+      dialog.querySelector('button')?.focus()
+    } else if (!lightboxOpen && dialog.open) {
+      dialog.close()
+    }
+  }, [lightboxOpen])
+
+  useEffect(() => {
+    if (!lightboxOpen || images.length < 2) return
+
+    const handleKeyDown = (event) => {
+      if (event.key === 'ArrowLeft') {
+        event.preventDefault()
+        setActiveIndex((index) => (index - 1 + images.length) % images.length)
+      } else if (event.key === 'ArrowRight') {
+        event.preventDefault()
+        setActiveIndex((index) => (index + 1) % images.length)
+      }
+    }
+
+    window.addEventListener('keydown', handleKeyDown)
+    return () => window.removeEventListener('keydown', handleKeyDown)
+  }, [images.length, lightboxOpen])
+
+  return (
+    <div className="project-gallery">
+      <button
+        type="button"
+        className="project-gallery-open"
+        aria-label={`${viewPhotoLabel}: ${currentImageAlt}`}
+        onClick={() => setLightboxOpen(true)}
+      >
+        <img src={image} alt={currentImageAlt} loading="lazy" />
+      </button>
+      {images.length > 1 && (
+        <div className="project-gallery-controls">
+          <button
+            type="button"
+            className="project-gallery-button"
+            aria-label={previousLabel}
+            onClick={() => setActiveIndex((activeIndex - 1 + images.length) % images.length)}
+          >
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="m15 18-6-6 6-6" />
+            </svg>
+          </button>
+          <span className="project-gallery-count" aria-live="polite">
+            {activeIndex + 1} / {images.length}
+          </span>
+          <button
+            type="button"
+            className="project-gallery-button"
+            aria-label={nextLabel}
+            onClick={() => setActiveIndex((activeIndex + 1) % images.length)}
+          >
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="m9 18 6-6-6-6" />
+            </svg>
+          </button>
+        </div>
+      )}
+      <dialog
+        ref={dialogRef}
+        className="project-lightbox"
+        aria-label={currentImageAlt}
+        onClose={() => setLightboxOpen(false)}
+        onClick={(event) => {
+          if (event.target === event.currentTarget) event.currentTarget.close()
+        }}
+      >
+        <div className="project-lightbox-content">
+          <button
+            type="button"
+            className="project-lightbox-close"
+            aria-label={closeLabel}
+            onClick={() => dialogRef.current?.close()}
+          >
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="m18 6-12 12M6 6l12 12" />
+            </svg>
+          </button>
+          {images.length > 1 && (
+            <button
+              type="button"
+              className="project-lightbox-nav project-lightbox-previous"
+              aria-label={previousLabel}
+              onClick={() => setActiveIndex((activeIndex - 1 + images.length) % images.length)}
+            >
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="m15 18-6-6 6-6" />
+              </svg>
+            </button>
+          )}
+          <img src={image} alt={currentImageAlt} />
+          {images.length > 1 && (
+            <>
+              <button
+                type="button"
+                className="project-lightbox-nav project-lightbox-next"
+                aria-label={nextLabel}
+                onClick={() => setActiveIndex((activeIndex + 1) % images.length)}
+              >
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="m9 18 6-6-6-6" />
+                </svg>
+              </button>
+              <span className="project-lightbox-count" aria-live="polite">
+                {activeIndex + 1} / {images.length}
+              </span>
+            </>
+          )}
+        </div>
+      </dialog>
+    </div>
+  )
+}
+
 function ScrollProgress() {
   const ref = useRef(null)
 
@@ -65,8 +193,59 @@ function ScrollProgress() {
   return <div ref={ref} className="scroll-progress" aria-hidden="true" />
 }
 
+const NAV_SECTIONS = ['home', 'about', 'skills', 'projects', 'certifications', 'contact']
+const SECTION_NAV_ITEMS = [
+  ['home', 'home'],
+  ['about', 'about'],
+  ['education', 'about'],
+  ['skills', 'skills'],
+  ['projects', 'projects'],
+  ['certifications', 'certifications'],
+  ['contact', 'contact'],
+]
+
+function useActiveSection() {
+  const [active, setActive] = useState('home')
+
+  useEffect(() => {
+    let raf = 0
+    const update = () => {
+      raf = 0
+      const doc = document.documentElement
+      const atBottom = window.scrollY + window.innerHeight >= doc.scrollHeight - 4
+      if (atBottom) {
+        setActive('contact')
+        return
+      }
+      const offset = (document.querySelector('.nav')?.getBoundingClientRect().height ?? 0) + 16
+      let current = 'home'
+      for (const [id, navItem] of SECTION_NAV_ITEMS) {
+        const el = document.getElementById(id)
+        if (el && el.getBoundingClientRect().top <= offset) current = navItem
+      }
+      setActive(current)
+    }
+    const onScroll = () => {
+      if (!raf) raf = requestAnimationFrame(update)
+    }
+    update()
+    window.addEventListener('scroll', onScroll, { passive: true })
+    window.addEventListener('resize', onScroll)
+    window.addEventListener('hashchange', onScroll)
+    return () => {
+      window.removeEventListener('scroll', onScroll)
+      window.removeEventListener('resize', onScroll)
+      window.removeEventListener('hashchange', onScroll)
+      if (raf) cancelAnimationFrame(raf)
+    }
+  }, [])
+
+  return active
+}
+
 export default function App() {
   const { lang, content, setLanguage } = useLanguage()
+  const activeSection = useActiveSection()
   const toggleLang = () => setLanguage(lang === 'en' ? 'id' : 'en')
 
   return (
@@ -76,11 +255,17 @@ export default function App() {
         <div className="nav-inner">
           <a className="nav-brand" href="#home">{content.nav.brand}</a>
           <ul className="nav-links">
-            <li><a className="nav-link active" href="#home">{content.nav.home}</a></li>
-            <li><a className="nav-link" href="#about">{content.nav.about}</a></li>
-            <li><a className="nav-link" href="#skills">{content.nav.skills}</a></li>
-            <li><a className="nav-link" href="#projects">{content.nav.projects}</a></li>
-            <li><a className="nav-link" href="#contact">{content.nav.contact}</a></li>
+            {NAV_SECTIONS.map((id) => (
+              <li key={id}>
+                <a
+                  className={`nav-link${activeSection === id ? ' active' : ''}`}
+                  href={`#${id}`}
+                  aria-current={activeSection === id ? 'page' : undefined}
+                >
+                  {content.nav[id]}
+                </a>
+              </li>
+            ))}
           </ul>
           <button
             type="button"
@@ -233,12 +418,46 @@ export default function App() {
           <div className="projects-grid">
             {content.projects.items.map((p, i) => (
               <Reveal className="card" key={p.title} delay={(i % 2) * 100} variant={i % 2 === 0 ? 'left' : 'right'}>
+                <ProjectGallery
+                  images={p.images}
+                  imageAlt={p.imageAlt}
+                  previousLabel={content.projects.previousPhoto}
+                  nextLabel={content.projects.nextPhoto}
+                  viewPhotoLabel={content.projects.viewPhoto}
+                  closeLabel={content.projects.closePhoto}
+                />
                 <div className="project-meta">
-                  <span className="badge">{p.year}</span>
+                  <span className="badge">{p.date}</span>
                   <span className="badge">{p.tag}</span>
                 </div>
                 <div className="project-title">{p.title}</div>
                 <div className="project-desc">{p.desc}</div>
+              </Reveal>
+            ))}
+          </div>
+        </Reveal>
+
+        {/* ============ CERTIFICATIONS ============ */}
+        <Reveal as="section" className="section" id="certifications">
+          <div className="section-head">
+            <div className="section-kicker">{content.certifications.kicker}</div>
+            <h2 className="section-title">{content.certifications.title}</h2>
+            <p className="section-lede">{content.certifications.lede}</p>
+          </div>
+          <div className="cert-grid">
+            {content.certifications.items.map((c, i) => (
+              <Reveal className="cert-card" key={c.name} delay={i * 100} variant="scale">
+                <div className="cert-logo">
+                  <img src={c.logo} alt={c.logoAlt} loading="lazy" />
+                </div>
+                <div className="cert-body">
+                  <div className="cert-name">{c.name}</div>
+                  <div className="cert-issuer">{c.issuer}</div>
+                  <div className="cert-dates">
+                    <span className="badge">{c.issued}</span>
+                    <span className="badge">{c.expires}</span>
+                  </div>
+                </div>
               </Reveal>
             ))}
           </div>
