@@ -68,7 +68,7 @@ const EN = {
       {
         role: 'Quality Control',
         org: 'PT SMART Tbk',
-        date: 'Sep — Dec 2025',
+        date: 'Sep 2025 — Dec 2025',
         bullets: [
           'Performed quality checks supporting production standards',
           'Documented findings and collaborated with operations',
@@ -77,7 +77,7 @@ const EN = {
       {
         role: 'Prayer Committee Member',
         org: 'Easter Service 2025',
-        date: 'Mar – May 2025',
+        date: 'Mar 2025 – May 2025',
         bullets: ['Distributed fasting and committee prayers', 'Conducted prayer walks'],
       },
       {
@@ -92,7 +92,7 @@ const EN = {
       {
         role: 'Executive Treasurer',
         org: 'Mentoring 2024',
-        date: 'Oct – Dec 2024',
+        date: 'Oct 2024 – Dec 2024',
         bullets: [
           'Created budget breakdowns and approved funding for each division',
           'Managed and tracked income and expenses',
@@ -101,13 +101,13 @@ const EN = {
       {
         role: 'Event Committee Member',
         org: 'Christian Student Camp XXXVIII 2024',
-        date: 'Oct – Dec 2024',
+        date: 'Oct 2024 – Dec 2024',
         bullets: ['Scheduled sessions and assisted in event flow'],
       },
       {
         role: 'Executive Secretary',
         org: 'New Student Welcome Service 2024 · UKM KK Talita Kum',
-        date: 'Jul – Sep 2024',
+        date: 'Jul 2024 – Sep 2024',
         bullets: [
           'Prepared proposals, accountability reports, and official letters',
           'Distributed meeting materials',
@@ -116,13 +116,13 @@ const EN = {
       {
         role: 'Event Committee Member',
         org: 'Open Air Fellowship Service 2024',
-        date: 'May – Jun 2024',
+        date: 'May 2024 – Jun 2024',
         bullets: ['Liaised with speakers and assisted in event flow management'],
       },
       {
         role: 'Consumption & Health Committee Member',
         org: 'Easter Service 2024',
-        date: 'Mar – Apr 2024',
+        date: 'Mar 2024 – Apr 2024',
         bullets: ['Supported event logistics and member services'],
       },
       {
@@ -137,7 +137,7 @@ const EN = {
       {
         role: 'Payment Specialist',
         org: 'PT Pos Indonesia (Persero)',
-        date: 'Nov – Dec 2022',
+        date: 'Nov 2022 – Dec 2022',
         bullets: [
           'Prepared and calculated finances before distribution',
           'Conducted data verification and reported calculations to head office',
@@ -318,7 +318,7 @@ const ID = {
       {
         role: 'Pengendali Mutu',
         org: 'PT SMART Tbk',
-        date: 'Sep — Des 2025',
+        date: 'Sep 2025 — Des 2025',
         bullets: [
           'Melakukan pemeriksaan mutu untuk mendukung standar produksi',
           'Mendokumentasikan temuan dan berkolaborasi dengan operasional',
@@ -327,7 +327,7 @@ const ID = {
       {
         role: 'Anggota Sie Doa',
         org: 'Ibadah Paskah 2025',
-        date: 'Mar – Mei 2025',
+        date: 'Mar 2025 – Mei 2025',
         bullets: ['Membagikan doa puasa dan doa panitia', 'Melaksanakan doa keliling'],
       },
       {
@@ -342,7 +342,7 @@ const ID = {
       {
         role: 'Bendahara Pelaksana',
         org: 'Mentoring 2024',
-        date: 'Okt – Des 2024',
+        date: 'Okt 2024 – Des 2024',
         bullets: [
           'Membuat rincian anggaran dan menyetujui pendanaan tiap divisi',
           'Mengelola dan mencatat pemasukan serta pengeluaran',
@@ -351,13 +351,13 @@ const ID = {
       {
         role: 'Anggota Sie Acara',
         org: 'Camp Mahasiswa Kristen XXXVIII 2024',
-        date: 'Okt – Des 2024',
+        date: 'Okt 2024 – Des 2024',
         bullets: ['Menyusun jadwal sesi dan membantu kelancaran acara'],
       },
       {
         role: 'Sekretaris Pelaksana',
         org: 'Penyambutan Mahasiswa Baru 2024 · UKM KK Talita Kum',
-        date: 'Jul – Sep 2024',
+        date: 'Jul 2024 – Sep 2024',
         bullets: [
           'Menyiapkan proposal, laporan pertanggungjawaban, dan surat resmi',
           'Mendistribusikan materi rapat',
@@ -366,13 +366,13 @@ const ID = {
       {
         role: 'Anggota Sie Acara',
         org: 'Persekutuan Udara Terbuka 2024',
-        date: 'Mei – Jun 2024',
+        date: 'Mei 2024 – Jun 2024',
         bullets: ['Berkoordinasi dengan pembicara dan membantu kelancaran acara'],
       },
       {
         role: 'Anggota Sie Konsumsi & Kesehatan',
         org: 'Ibadah Paskah 2024',
-        date: 'Mar – Apr 2024',
+        date: 'Mar 2024 – Apr 2024',
         bullets: ['Mendukung logistik acara dan layanan anggota'],
       },
       {
@@ -387,7 +387,7 @@ const ID = {
       {
         role: 'Payment Specialist',
         org: 'PT Pos Indonesia (Persero)',
-        date: 'Nov – Des 2022',
+        date: 'Nov 2022 – Des 2022',
         bullets: [
           'Menyiapkan dan menghitung keuangan sebelum pendistribusian',
           'Melakukan verifikasi data dan melaporkan perhitungan ke kantor pusat',
