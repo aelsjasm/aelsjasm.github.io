@@ -149,7 +149,7 @@ const EN = {
   skills: {
     kicker: 'Skills',
     title: 'What I work with.',
-    lede: 'Laboratory practice, process simulation tools, and collaboration skills — as listed on LinkedIn.',
+    lede: 'Laboratory practice, process simulation tools, and collaboration skills.',
     groups: [
       {
         title: 'Laboratory & Quality',
@@ -399,7 +399,7 @@ const ID = {
   skills: {
     kicker: 'Keahlian',
     title: 'Yang saya gunakan.',
-    lede: 'Praktik laboratorium, perangkat simulasi proses, dan keterampilan kolaborasi — sesuai daftar LinkedIn.',
+    lede: 'Praktik laboratorium, perangkat simulasi proses, dan keterampilan kolaborasi.',
     groups: [
       {
         title: 'Laboratorium & Mutu',
